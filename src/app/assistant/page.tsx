@@ -80,6 +80,12 @@ export default function AssistantPage() {
     }
   };
 
+  React.useEffect(() => {
+    if (response?.answerAudio) {
+      handlePlayAudio();
+    }
+  }, [response]);
+
   const startRecognition = () => {
     if (recognitionRef.current) {
       setIsRecognizing(true);
