@@ -25,18 +25,17 @@ const VoiceEnabledSyllabusAssistantOutputSchema = z.object({
 export type VoiceEnabledSyllabusAssistantOutput = z.infer<typeof VoiceEnabledSyllabusAssistantOutputSchema>;
 
 export async function voiceEnabledSyllabusAssistant(input: VoiceEnabledSyllabusAssistantInput): Promise<VoiceEnabledSyllabusAssistantOutput> {
-  const course = courses.find(c => c.courseName === input.courseName);
-  const courseData = course ? JSON.stringify(course, null, 2) : 'Course not found.';
+  const allCoursesData = JSON.stringify(courses, null, 2);
   
   const flowInput = {
     ...input,
-    courseSyllabus: courseData,
+    allSyllabusData: allCoursesData,
   };
   return voiceEnabledSyllabusAssistantFlow(flowInput);
 }
 
 const AssistantFlowInputSchema = VoiceEnabledSyllabusAssistantInputSchema.extend({
-    courseSyllabus: z.string().describe('The JSON string of the complete syllabus for the selected course.'),
+    allSyllabusData: z.string().describe('A JSON string containing the complete syllabus data for all available medical courses.'),
 });
 
 const prompt = ai.definePrompt({
@@ -45,16 +44,16 @@ const prompt = ai.definePrompt({
   output: {schema: VoiceEnabledSyllabusAssistantOutputSchema},
   prompt: `You are a multilingual medical syllabus assistant. Your task is to answer questions about the syllabus of different medical courses in the user's selected language.
 
-  You MUST use the provided syllabus data as your primary source of truth.
+  You MUST use the provided complete syllabus data as your primary source of truth.
 
-  Syllabus Data:
+  Complete Syllabus Data for all courses:
   \`\`\`json
-  {{{courseSyllabus}}}
+  {{{allSyllabusData}}}
   \`\`\`
 
-  Course Name: {{{courseName}}}
-  Language: {{{language}}}
-  Question: {{{query}}}
+  The user is currently asking about the following course: {{{courseName}}}
+  Respond in this language: {{{language}}}
+  User's Question: {{{query}}}
 
   Provide a clear and accurate answer based on the provided syllabus content. Be concise and helpful.
   `,
