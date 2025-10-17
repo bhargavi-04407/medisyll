@@ -7,13 +7,13 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { voiceEnabledSyllabusAssistant, VoiceEnabledSyllabusAssistantOutput } from '@/ai/flows/voice-enabled-syllabus-assistant';
+import { medicalAssistant, MedicalAssistantOutput } from '@/ai/flows/medical-assistant';
 import { Loader, Send, Sparkles, Mic, Waves } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
 export default function AssistantPage() {
   const [question, setQuestion] = React.useState('');
-  const [response, setResponse] = React.useState<VoiceEnabledSyllabusAssistantOutput | null>(null);
+  const [response, setResponse] = React.useState<MedicalAssistantOutput | null>(null);
   const [isLoading, setIsLoading] = React.useState(false);
   const [isRecognizing, setIsRecognizing] = React.useState(false);
 
@@ -93,7 +93,7 @@ export default function AssistantPage() {
 
 
     try {
-      const result = await voiceEnabledSyllabusAssistant({ question: finalQuestion });
+      const result = await medicalAssistant({ question: finalQuestion });
       setResponse(result);
       if (result.audio) {
         if(audioRef.current) {

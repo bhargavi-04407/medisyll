@@ -6,4 +6,3 @@ import * as path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 import '@/ai/flows/medical-assistant.ts';
-import '@/ai/flows/voice-enabled-syllabus-assistant.ts';
