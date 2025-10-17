@@ -60,7 +60,7 @@ export default function AssistantPage() {
       };
     }
   }, []);
-  
+
   const playAudio = React.useCallback(() => {
     if (response?.answerAudio && audioRef.current) {
         audioRef.current.src = response.answerAudio;
