@@ -1,8 +1,2 @@
-import * as dotenv from 'dotenv';
-import * as path from 'path';
-
-// Force load the .env file from the project root.
-const envPath = path.resolve(process.cwd(), '.env');
-dotenv.config({ path: envPath });
-
+// This file is the entry point for the Genkit development server.
 import '@/ai/flows/voice-enabled-syllabus-assistant.ts';
