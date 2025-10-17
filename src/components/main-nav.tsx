@@ -6,13 +6,12 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
-import { BookOpen, MessageCircle, Puzzle, Stethoscope, Trophy } from "lucide-react";
+import { BookOpen, Puzzle, Stethoscope, Trophy } from "lucide-react";
 import Link from "next/link";
 import { SidebarHeader, SidebarTrigger } from "./ui/sidebar";
 
 const links = [
   { href: "/", label: "Syllabus", icon: BookOpen },
-  { href: "/assistant", label: "Assistant", icon: MessageCircle },
   { href: "/quiz", label: "Quiz Arena", icon: Puzzle },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/avatar", label: "Avatar", icon: Stethoscope },
