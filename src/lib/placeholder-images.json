@@ -5,6 +5,12 @@
       "description": "A friendly medical avatar.",
       "imageUrl": "https://images.unsplash.com/photo-1658116369704-da83f927f192?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtZWRpY2FsJTIwYXZhdGFyfGVufDB8fHx8MTc2MDczMDg3Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "medical avatar"
+    },
+    {
+      "id": "doctor-avatar-1",
+      "description": "A professional and friendly doctor avatar.",
+      "imageUrl": "https://images.unsplash.com/photo-1659141632957-a2cd74b8a446?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkb2N0b3IlMjBhdmF0YXJ8ZW58MHx8fHwxNzYwNzM3MjU5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor avatar"
     }
   ]
 }
