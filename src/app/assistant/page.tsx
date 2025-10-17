@@ -118,7 +118,7 @@ export default function AssistantPage() {
     setResponse(null);
     if (audioRef.current) {
         audioRef.current.pause();
-        audioRef.current.src = "";
+        audioRef.current.currentTime = 0;
     }
 
     try {
