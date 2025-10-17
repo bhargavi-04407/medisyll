@@ -107,7 +107,6 @@ const medicalAvatarQAFlow = ai.defineFlow(
                 'base64'
             );
             const wavBase64 = await toWav(audioBuffer);
-            // Correctly return the response with the audio data
             return {
                 ...textOutput,
                 answerAudio: `data:audio/wav;base64,${wavBase64}`,
@@ -117,7 +116,6 @@ const medicalAvatarQAFlow = ai.defineFlow(
         console.error('TTS generation failed, returning text-only response', e);
     }
     
-    // Fallback to returning only text if audio generation fails or audioMedia is not generated
     return {
       ...textOutput,
       answerAudio: undefined,
