@@ -36,7 +36,11 @@ export async function syllabusAssistant(input: SyllabusAssistantInput): Promise<
 
 const syllabusAssistantPrompt = ai.definePrompt({
   name: 'syllabusAssistantPrompt',
-  input: {schema: SyllabusAssistantInputSchema},
+  input: {schema: z.object({
+    question: z.string(),
+    language: z.string(),
+    syllabusData: z.string(),
+  })},
   output: {schema: z.object({answer: z.string()})},
   prompt: `You are an expert medical syllabus assistant. Your knowledge base is the following JSON data:
   
