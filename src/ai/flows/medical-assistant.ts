@@ -64,12 +64,7 @@ const medicalAssistantFlow = ai.defineFlow(
   },
   async (input) => {
     // Generate the text answer by correctly calling the prompt object
-    const response = await ai.generate({
-      model: googleAI.model('gemini-1.5-flash-latest'),
-      prompt: medicalAssistantPrompt.prompt,
-      input: input,
-    });
-    
+    const response = await medicalAssistantPrompt(input);
     const rawAnswer = response.text;
     const finalAnswer = DISCLAIMER + rawAnswer;
 
