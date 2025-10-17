@@ -24,6 +24,9 @@ export default function AssistantPage() {
   const avatarImage = PlaceHolderImages.find(img => img.id === 'doctor-avatar-1');
 
   React.useEffect(() => {
+    // Ensure this runs only on the client
+    if (typeof window === 'undefined') return;
+
     audioRef.current = new Audio();
     // @ts-ignore
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -42,7 +45,7 @@ export default function AssistantPage() {
       };
 
       recognitionRef.current.onerror = (event: any) => {
-        if (event.error === 'no-speech') {
+        if (event.error === 'no-speech' || event.error === 'aborted') {
             stopRecognition();
             return;
         }
@@ -56,12 +59,12 @@ export default function AssistantPage() {
       };
 
       recognitionRef.current.onend = () => {
-        if(isRecognizing) {
+        if (isRecognizing) {
           stopRecognition();
         }
       };
     }
-  }, [isRecognizing]);
+  }, []);
 
   const handlePlayAudio = () => {
     if (response?.answerAudio && audioRef.current) {
@@ -93,7 +96,7 @@ export default function AssistantPage() {
   };
 
   const stopRecognition = () => {
-    if (recognitionRef.current && isRecognizing) {
+    if (recognitionRef.current) {
       recognitionRef.current.stop();
       setIsRecognizing(false);
     }
@@ -114,6 +117,10 @@ export default function AssistantPage() {
     try {
       const result = await medicalAvatarQA({ question: finalQuestion });
       setResponse(result);
+      if (result.answerAudio && audioRef.current) {
+        audioRef.current.src = result.answerAudio;
+        audioRef.current.play().catch(e => console.error("Audio playback failed", e));
+      }
     } catch (error) {
       console.error('Error with Medical Assistant:', error);
       toast({
