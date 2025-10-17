@@ -191,12 +191,14 @@ export default function AssistantPage() {
                                         Accuracy: {response.accuracy}%
                                     </Badge>
                                 </div>
-                                <p className="text-foreground/80 whitespace-pre-wrap">{response.answer}</p>
-                                {response.answerAudio && (
-                                    <Button variant="outline" size="icon" onClick={playAudio} aria-label="Read aloud">
-                                        <Volume2 />
-                                    </Button>
-                                )}
+                                <div className="flex items-start gap-4">
+                                    <p className="flex-1 text-foreground/80 whitespace-pre-wrap">{response.answer}</p>
+                                    {response.answerAudio && (
+                                        <Button variant="outline" size="icon" onClick={playAudio} aria-label="Read aloud">
+                                            <Volume2 />
+                                        </Button>
+                                    )}
+                                </div>
                             </CardContent>
                         </Card>
                     )}
