@@ -14,7 +14,6 @@ const links = [
   { href: "/", label: "Syllabus", icon: BookOpen },
   { href: "/quiz", label: "Quiz Arena", icon: Puzzle },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
-  { href: "/assistant", label: "Assistant", icon: Bot },
 ];
 
 export function MainNav() {
