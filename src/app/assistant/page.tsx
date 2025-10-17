@@ -66,7 +66,7 @@ export default function AssistantPage() {
     }
   }, [isRecognizing]);
 
-  const handlePlayAudio = () => {
+  const playAudio = () => {
     if (response?.answerAudio && audioRef.current) {
         audioRef.current.src = response.answerAudio;
         audioRef.current.play().catch(e => {
@@ -82,10 +82,10 @@ export default function AssistantPage() {
 
   React.useEffect(() => {
     if (response?.answerAudio) {
-      handlePlayAudio();
+      playAudio();
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [response?.answerAudio]);
+  }, [response]);
 
   const startRecognition = () => {
     if (recognitionRef.current) {
@@ -199,7 +199,7 @@ export default function AssistantPage() {
                                 </div>
                                 <p className="text-foreground/80 whitespace-pre-wrap">{response.answer}</p>
                                 {response.answerAudio && (
-                                    <Button variant="outline" size="icon" onClick={handlePlayAudio} aria-label="Read aloud">
+                                    <Button variant="outline" size="icon" onClick={playAudio} aria-label="Read aloud">
                                         <Volume2 />
                                     </Button>
                                 )}
