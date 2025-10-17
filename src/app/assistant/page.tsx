@@ -38,7 +38,7 @@ export default function AssistantPage() {
         setQuestion(transcript);
         stopRecognition();
         // Automatically submit after recognition
-        handleSubmit(null, transcript);
+        handleSubmit(undefined, transcript);
       };
 
       recognitionRef.current.onerror = (event: any) => {
@@ -56,10 +56,12 @@ export default function AssistantPage() {
       };
 
       recognitionRef.current.onend = () => {
-        stopRecognition();
+        if(isRecognizing) {
+          stopRecognition();
+        }
       };
     }
-  }, []);
+  }, [isRecognizing]);
 
   const handlePlayAudio = () => {
     if (response?.answerAudio && audioRef.current) {
@@ -78,6 +80,8 @@ export default function AssistantPage() {
   const startRecognition = () => {
     if (recognitionRef.current) {
       setIsRecognizing(true);
+      setQuestion('');
+      setResponse(null);
       recognitionRef.current.start();
     } else {
         toast({
@@ -96,7 +100,7 @@ export default function AssistantPage() {
   };
 
   const handleSubmit = async (e?: React.FormEvent, voiceQuestion?: string) => {
-    e?.preventDefault();
+    if (e) e.preventDefault();
     const finalQuestion = voiceQuestion || question;
     if (!finalQuestion.trim()) return;
 

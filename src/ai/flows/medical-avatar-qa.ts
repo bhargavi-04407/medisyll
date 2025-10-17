@@ -116,6 +116,9 @@ const medicalAvatarQAFlow = ai.defineFlow(
         console.error('TTS generation failed, returning text-only response', e);
     }
     
-    return textOutput;
+    return {
+      ...textOutput,
+      answerAudio: undefined,
+    };
   }
 );
