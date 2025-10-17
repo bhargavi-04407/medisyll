@@ -19,6 +19,7 @@ export default function AssistantPage() {
   const [isRecognizing, setIsRecognizing] = React.useState(false);
 
   const recognitionRef = React.useRef<any | null>(null);
+  const audioRef = React.useRef<HTMLAudioElement>(null);
 
   const avatarImage = PlaceHolderImages.find(img => img.id === 'doctor-avatar-1');
 
@@ -59,6 +60,13 @@ export default function AssistantPage() {
     }
   }, []);
 
+  React.useEffect(() => {
+    if (response?.answerAudio && audioRef.current) {
+      audioRef.current.src = response.answerAudio;
+      audioRef.current.play().catch(e => console.error("Audio playback failed", e));
+    }
+  }, [response]);
+
   const startRecognition = () => {
     if (recognitionRef.current) {
       setIsRecognizing(true);
@@ -86,6 +94,10 @@ export default function AssistantPage() {
 
     setIsLoading(true);
     setResponse(null);
+    if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.src = "";
+    }
 
     try {
       const result = await medicalAvatarQA({ question: finalQuestion });
@@ -164,6 +176,12 @@ export default function AssistantPage() {
                                     </Badge>
                                 </div>
                                 <p className="text-foreground/80 whitespace-pre-wrap">{response.answer}</p>
+                                {response.answerAudio && (
+                                    <audio ref={audioRef} className="w-full" controls>
+                                        <source src={response.answerAudio} type="audio/wav" />
+                                        Your browser does not support the audio element.
+                                    </audio>
+                                )}
                             </CardContent>
                         </Card>
                     )}
