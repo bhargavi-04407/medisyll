@@ -14,6 +14,11 @@ import { CheckCircle2, XCircle, Loader, Volume2 } from 'lucide-react';
 import { textToSpeech } from '@/ai/flows/text-to-speech';
 import { toast } from '@/hooks/use-toast';
 
+type SpeakingItem = {
+    type: 'question' | 'option' | 'explanation';
+    index?: number;
+} | null;
+
 export default function QuizPage() {
   const [screen, setScreen] = React.useState<'selection' | 'playing' | 'result'>('selection');
   const [selectedCourse, setSelectedCourse] = React.useState<string | null>(null);
@@ -24,7 +29,7 @@ export default function QuizPage() {
   const [selectedAnswer, setSelectedAnswer] = React.useState<number | null>(null);
   const [isAnswered, setIsAnswered] = React.useState(false);
 
-  const [isSpeaking, setIsSpeaking] = React.useState(false);
+  const [speakingItem, setSpeakingItem] = React.useState<SpeakingItem>(null);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   const availableSubjects = React.useMemo(() => {
@@ -71,29 +76,33 @@ export default function QuizPage() {
     setSelectedSubject(null);
   }
 
-  const handleTextToSpeech = async (text: string) => {
-    if (!text || isSpeaking) return;
-    setIsSpeaking(true);
+  const handleTextToSpeech = async (text: string, item: SpeakingItem) => {
+    if (!text || speakingItem) return;
+    setSpeakingItem(item);
     try {
         const { audio } = await textToSpeech({ text });
         if (audio && audioRef.current) {
             audioRef.current.src = audio;
             audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
-            audioRef.current.onended = () => setIsSpeaking(false);
+            audioRef.current.onended = () => setSpeakingItem(null);
         } else {
-            setIsSpeaking(false);
+            setSpeakingItem(null);
         }
     } catch (error) {
         console.error('Text-to-speech error:', error);
         toast({
             variant: "destructive",
             title: "Audio Error",
-            description: "Could not generate audio for the question.",
+            description: "Could not generate audio.",
         });
-        setIsSpeaking(false);
+        setSpeakingItem(null);
     }
   };
-
+  
+  const isSpeaking = (item: SpeakingItem) => {
+    if (!speakingItem || !item) return false;
+    return speakingItem.type === item.type && speakingItem.index === item.index;
+  }
 
   const currentQuestion = filteredQuizzes[currentQuestionIndex];
 
@@ -178,10 +187,10 @@ export default function QuizPage() {
                 <Button 
                     variant="outline" 
                     size="icon" 
-                    onClick={() => handleTextToSpeech(currentQuestion.question)}
-                    disabled={isSpeaking}
+                    onClick={() => handleTextToSpeech(currentQuestion.question, { type: 'question' })}
+                    disabled={!!speakingItem}
                 >
-                    {isSpeaking ? <Loader className="animate-spin" /> : <Volume2 />}
+                    {isSpeaking({type: 'question'}) ? <Loader className="animate-spin" /> : <Volume2 />}
                     <span className="sr-only">Read question aloud</span>
                 </Button>
             </div>
@@ -200,17 +209,36 @@ export default function QuizPage() {
                 return (
                     <Label key={index} htmlFor={`option-${index}`} className={`flex items-center p-4 rounded-md border-2 transition-colors ${stateClass}`}>
                         <RadioGroupItem value={index.toString()} id={`option-${index}`} className="mr-3" />
-                        <span>{option}</span>
+                        <span className="flex-1">{option}</span>
                         {isAnswered && isCorrect && <CheckCircle2 className="ml-auto text-green-600" />}
                         {isAnswered && isSelected && !isCorrect && <XCircle className="ml-auto text-red-600" />}
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="ml-2"
+                            onClick={(e) => { e.preventDefault(); handleTextToSpeech(option, {type: 'option', index})}}
+                            disabled={!!speakingItem}
+                        >
+                           {isSpeaking({type: 'option', index}) ? <Loader className="animate-spin" /> : <Volume2 />}
+                           <span className="sr-only">Read option aloud</span>
+                        </Button>
                     </Label>
                 )
               })}
             </RadioGroup>
             {isAnswered && (
                  <Card className="mt-4 bg-accent/20">
-                    <CardHeader>
+                    <CardHeader className="flex flex-row justify-between items-start">
                         <CardTitle className="text-base">Explanation</CardTitle>
+                        <Button
+                            variant="outline"
+                            size="icon"
+                            onClick={() => handleTextToSpeech(currentQuestion.explanation, { type: 'explanation' })}
+                            disabled={!!speakingItem}
+                        >
+                            {isSpeaking({type: 'explanation'}) ? <Loader className="animate-spin" /> : <Volume2 />}
+                           <span className="sr-only">Read explanation aloud</span>
+                        </Button>
                     </CardHeader>
                     <CardContent>
                         <p>{currentQuestion.explanation}</p>
