@@ -173,9 +173,8 @@ export default function AssistantPage() {
                                 </div>
                                 <p className="text-foreground/80 whitespace-pre-wrap">{response.answer}</p>
                                 {response.audio && (
-                                    <audio ref={audioRef} className="w-full mt-4" controls>
+                                    <audio ref={audioRef} className="hidden" controls>
                                         <source src={response.audio} type="audio/wav" />
-                                        Your browser does not support the audio element.
                                     </audio>
                                 )}
                             </CardContent>
