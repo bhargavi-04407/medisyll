@@ -1,14 +1,11 @@
+"use client";
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import { MainNav } from '@/components/main-nav';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
-
-export const metadata: Metadata = {
-  title: 'MediLexica Inventra',
-  description: 'A medical syllabus app with multilingual voice support, quizzes, and a medical avatar.',
-};
 
 export default function RootLayout({
   children,
