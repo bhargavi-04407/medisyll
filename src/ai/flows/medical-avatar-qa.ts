@@ -61,7 +61,7 @@ async function toWav(
         bitDepth: sampleWidth * 8,
       });
   
-      let bufs = [] as any[];
+      const bufs: any[] = [];
       writer.on('error', reject);
       writer.on('data', function (d) {
         bufs.push(d);
@@ -81,39 +81,50 @@ const medicalAvatarQAFlow = ai.defineFlow(
     inputSchema: MedicalAvatarQAInputSchema,
     outputSchema: MedicalAvatarQAOutputSchema,
   },
-  async input => {
+  async (input) => {
+    // 1. Generate the text-based answer first.
     const {output: textOutput} = await medicalAvatarQAPrompt(input);
     if (!textOutput) {
-        throw new Error('Failed to generate text response.');
+        throw new Error('Failed to generate a text response from the AI.');
     }
     
-    const { media } = await ai.generate({
-        model: googleAI.model('gemini-2.5-flash-preview-tts'),
-        config: {
-          responseModalities: ['AUDIO'],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: 'Algenib' },
+    try {
+        // 2. Attempt to generate the audio for the answer.
+        const { media } = await ai.generate({
+            model: googleAI.model('gemini-2.5-flash-preview-tts'),
+            config: {
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName: 'Algenib' },
+                },
+              },
             },
-          },
-        },
-        prompt: textOutput.answer,
-      });
+            prompt: textOutput.answer,
+        });
 
-    if (!media) {
-        return {
-            ...textOutput,
-        };
+        // 3. If audio is successful, process and return it.
+        if (media?.url) {
+            const audioBuffer = Buffer.from(
+                media.url.substring(media.url.indexOf(',') + 1),
+                'base64'
+            );
+            const audioBase64 = await toWav(audioBuffer);
+
+            return {
+                ...textOutput,
+                audio: `data:audio/wav;base64,${audioBase64}`,
+            };
+        }
+    } catch (e) {
+        // 4. If audio generation fails, log the error but still return the text response.
+        console.error("Audio generation failed, returning text-only response:", e);
     }
-    const audioBuffer = Buffer.from(
-        media.url.substring(media.url.indexOf(',') + 1),
-        'base64'
-    );
-    const audioBase64 = await toWav(audioBuffer);
-
+    
+    // 5. Return the text response if audio generation fails or returns no media.
     return {
         ...textOutput,
-        audio: `data:audio/wav;base64,${audioBase64}`,
+        audio: undefined
     };
   }
 );

@@ -107,7 +107,9 @@ export default function AssistantPage() {
       });
     } finally {
       setIsLoading(false);
-      setQuestion('');
+      if (!voiceQuestion) {
+        setQuestion('');
+      }
     }
   };
 
