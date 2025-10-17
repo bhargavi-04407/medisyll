@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from 'react';
-import { useActions } from 'ai/rsc';
 import { type AI } from '../action';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
