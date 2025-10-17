@@ -13,14 +13,14 @@ import {googleAI} from '@genkit-ai/google-genai';
 import {z} from 'genkit';
 import wav from 'wav';
 
-export const QuizAudioInputSchema = z.object({
+const QuizAudioInputSchema = z.object({
   question: z.string(),
   options: z.array(z.string()),
   explanation: z.string(),
 });
 export type QuizAudioInput = z.infer<typeof QuizAudioInputSchema>;
 
-export const QuizAudioOutputSchema = z.object({
+const QuizAudioOutputSchema = z.object({
   question: z.string().optional(),
   options: z.array(z.string().optional()),
   explanation: z.string().optional(),
