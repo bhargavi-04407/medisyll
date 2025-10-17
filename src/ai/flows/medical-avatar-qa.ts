@@ -101,7 +101,7 @@ const medicalAvatarQAFlow = ai.defineFlow(
             prompt: textOutput.answer,
         });
 
-        if (audioMedia) {
+        if (audioMedia?.url) {
             const audioBuffer = Buffer.from(
                 audioMedia.url.substring(audioMedia.url.indexOf(',') + 1),
                 'base64'
