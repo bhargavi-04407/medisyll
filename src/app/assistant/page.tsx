@@ -7,17 +7,17 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { medicalAssistant, MedicalAssistantOutput } from '@/ai/flows/medical-assistant';
+import { medicalAvatarQA, MedicalAvatarQAOutput } from '@/ai/flows/medical-avatar-qa';
 import { Loader, Send, Sparkles, Mic, Waves } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { Badge } from '@/components/ui/badge';
 
 export default function AssistantPage() {
   const [question, setQuestion] = React.useState('');
-  const [response, setResponse] = React.useState<MedicalAssistantOutput | null>(null);
+  const [response, setResponse] = React.useState<MedicalAvatarQAOutput | null>(null);
   const [isLoading, setIsLoading] = React.useState(false);
   const [isRecognizing, setIsRecognizing] = React.useState(false);
 
-  const audioRef = React.useRef<HTMLAudioElement | null>(null);
   const recognitionRef = React.useRef<any | null>(null);
 
   const avatarImage = PlaceHolderImages.find(img => img.id === 'doctor-avatar-1');
@@ -86,21 +86,10 @@ export default function AssistantPage() {
 
     setIsLoading(true);
     setResponse(null);
-    if(audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.src = "";
-    }
-
 
     try {
-      const result = await medicalAssistant({ question: finalQuestion });
+      const result = await medicalAvatarQA({ question: finalQuestion });
       setResponse(result);
-      if (result.audio) {
-        if(audioRef.current) {
-            audioRef.current.src = result.audio;
-            audioRef.current.play();
-        }
-      }
     } catch (error) {
       console.error('Error with Medical Assistant:', error);
       toast({
@@ -116,10 +105,9 @@ export default function AssistantPage() {
 
   return (
     <div className="flex flex-col h-full">
-      <audio ref={audioRef} className="hidden" />
       <PageHeader
         title="Medical Assistant"
-        description="Your AI-powered guide, Dr. Gale. Ask any medical question."
+        description="Your AI-powered guide. Ask any medical question."
       />
       <main className="flex-1 p-6 overflow-auto">
         <div className="max-w-4xl mx-auto flex flex-col gap-8">
@@ -161,14 +149,17 @@ export default function AssistantPage() {
                     {isLoading && (
                         <div className="flex items-center justify-center text-muted-foreground p-8">
                             <Loader className="animate-spin mr-2" />
-                            Dr. Gale is thinking...
+                            The medical avatar is thinking...
                         </div>
                     )}
                     {response && (
                         <Card className="bg-muted/50">
                             <CardContent className="p-6 space-y-4">
                                 <div className="flex justify-between items-start">
-                                    <h3 className="font-headline text-lg flex items-center gap-2"><Sparkles className="text-primary"/> Dr. Gale's Response</h3>
+                                    <h3 className="font-headline text-lg flex items-center gap-2"><Sparkles className="text-primary"/> Avatar's Response</h3>
+                                    <Badge>
+                                        Accuracy: {response.accuracy}%
+                                    </Badge>
                                 </div>
                                 <p className="text-foreground/80 whitespace-pre-wrap">{response.answer}</p>
                             </CardContent>
