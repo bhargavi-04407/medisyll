@@ -65,7 +65,7 @@ export default function AssistantPage() {
         audioRef.current.src = response.audio;
         audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
     }
-  }, [response]);
+  }, [response?.audio]);
 
   const startRecognition = () => {
     if (recognitionRef.current) {
