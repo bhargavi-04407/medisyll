@@ -7,11 +7,15 @@ export interface Subject {
 export interface Year {
   year: string;
   subjects: Subject[];
+  academicPhase: string;
 }
 
 export interface Course {
   courseName: string;
   languages: string[];
+  totalDuration: string;
+  academicDuration: string;
+  internship: string;
   years: Year[];
 }
 

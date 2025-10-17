@@ -4,9 +4,13 @@ export const courses: Course[] = [
   {
     courseName: "MBBS",
     languages: ["English", "Hindi"],
+    totalDuration: "5.5 years",
+    academicDuration: "4.5 years",
+    internship: "1 year",
     years: [
       {
         year: "1st Year",
+        academicPhase: "Pre-clinical (Anatomy, Physiology, Biochemistry)",
         subjects: [
           {
             name: "Anatomy",
@@ -27,6 +31,7 @@ export const courses: Course[] = [
       },
       {
         year: "2nd Year",
+        academicPhase: "Para-clinical (Pathology, Microbiology, Pharmacology, Forensic Medicine)",
         subjects: [
           {
             name: "Pathology",
@@ -52,6 +57,7 @@ export const courses: Course[] = [
       },
       {
         year: "3rd Year",
+        academicPhase: "Clinical Phase I (Community Medicine, ENT, Ophthalmology)",
         subjects: [
           {
             name: "Community Medicine",
@@ -72,6 +78,7 @@ export const courses: Course[] = [
       },
       {
         year: "4th Year",
+        academicPhase: "Clinical Phase II (Medicine, Surgery, Pediatrics, OBG)",
         subjects: [
           {
             name: "General Medicine",
@@ -94,15 +101,24 @@ export const courses: Course[] = [
             reference: "DC Dutta’s Textbook"
           }
         ]
+      },
+      {
+        year: "5th Year",
+        academicPhase: "Compulsory Rotatory Internship",
+        subjects: []
       }
     ]
   },
   {
     courseName: "BAMS",
     languages: ["English", "Hindi", "Kannada"],
+    totalDuration: "5.5 years",
+    academicDuration: "4.5 years",
+    internship: "1 year",
     years: [
       {
         year: "1st Year",
+        academicPhase: "Basic Sciences & Philosophy",
         subjects: [
           { name: "Padartha Vigyan", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" },
           { name: "Ayurved Itihas", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" },
@@ -111,6 +127,7 @@ export const courses: Course[] = [
       },
       {
         year: "2nd Year",
+        academicPhase: "Core Ayurvedic Sciences",
         subjects: [
           { name: "Dravyaguna Vigyan", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" },
           { name: "Rasashastra", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" }
@@ -121,9 +138,13 @@ export const courses: Course[] = [
   {
     courseName: "BHMS",
     languages: ["English", "Marathi"],
+    totalDuration: "5.5 years",
+    academicDuration: "4.5 years",
+    internship: "1 year",
     years: [
       {
         year: "1st Year",
+        academicPhase: "Basic Sciences & Pharmacy",
         subjects: [
           { name: "Homoeopathic Pharmacy", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Mandal’s Pharmacy" },
           { name: "Anatomy", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "BD Chaurasia" },
@@ -132,6 +153,7 @@ export const courses: Course[] = [
       },
       {
         year: "2nd Year",
+        academicPhase: "Pathology, Microbiology, Organon",
         subjects: [
           { name: "Pathology & Microbiology", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Robbins, Ananthanarayan" },
           { name: "Forensic Medicine & Toxicology", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Reddy’s Essentials" },
@@ -140,6 +162,7 @@ export const courses: Course[] = [
       },
       {
         year: "3rd Year",
+        academicPhase: "Clinical Subjects (Surgery, Gynaecology, Materia Medica)",
         subjects: [
           { name: "Surgery", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "SRB’s Manual" },
           { name: "Gynaecology & Obstetrics", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "DC Dutta" },
@@ -148,20 +171,30 @@ export const courses: Course[] = [
       },
       {
         year: "4th Year",
+        academicPhase: "Practice of Medicine, Repertory, Community Medicine",
         subjects: [
           { name: "Practice of Medicine", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Harrison’s" },
           { name: "Repertory", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Kent’s Repertory" },
           { name: "Community Medicine", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Park’s Textbook" }
         ]
+      },
+      {
+        year: "5th Year",
+        academicPhase: "Internship",
+        subjects: []
       }
     ]
   },
   {
     courseName: "B.Pharm",
     languages: ["English"],
+    totalDuration: "4 years",
+    academicDuration: "4 years",
+    internship: "No Internship Required",
     years: [
       {
         year: "1st Year",
+        academicPhase: "Foundation Sciences (Anatomy, Pharmaceutics, Chemistry)",
         subjects: [
           { name: "Anatomy & Physiology", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Ross & Wilson" },
           { name: "Pharmaceutical Analysis", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Ashutosh Kar" },
@@ -171,6 +204,7 @@ export const courses: Course[] = [
       },
       {
         year: "2nd Year",
+        academicPhase: "Core Pharmacy (Microbiology, Engineering, Pathophysiology)",
         subjects: [
           { name: "Physical Pharmaceutics", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Martin’s Physical Pharmacy" },
           { name: "Microbiology", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Prescott’s" },
@@ -180,6 +214,7 @@ export const courses: Course[] = [
       },
       {
         year: "3rd Year",
+        academicPhase: "Advanced Pharmacy (Medicinal Chemistry, Pharmacology)",
         subjects: [
           { name: "Medicinal Chemistry", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Foye’s" },
           { name: "Industrial Pharmacy", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Lachman" },
@@ -189,6 +224,7 @@ export const courses: Course[] = [
       },
       {
         year: "4th Year",
+        academicPhase: "Applied Pharmacy (NDDS, Biostatistics, Practice)",
         subjects: [
           { name: "Instrumental Analysis", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Chatwal & Anand" },
           { name: "Pharmacy Practice", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "WHO Guidelines" },
@@ -201,9 +237,13 @@ export const courses: Course[] = [
   {
     courseName: "M.Pharm",
     languages: ["English"],
+    totalDuration: "2 years",
+    academicDuration: "2 years",
+    internship: "Research Component: Dissertation",
     years: [
       {
         year: "1st Year",
+        academicPhase: "Advanced Theory (Analytical Techniques, Drug Delivery, Regulatory Affairs)",
         subjects: [
           { name: "Analytical Techniques", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "Chatwal & Anand" },
           { name: "Drug Delivery System", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "Yadav’s NDDS" },
@@ -213,6 +253,7 @@ export const courses: Course[] = [
       },
       {
         year: "2nd Year",
+        academicPhase: "Research & Dissertation (Pharmacokinetics, Journal Club, Thesis)",
         subjects: [
           { name: "Biopharmaceutics & Pharmacokinetics", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "Brahmankar & Jaiswal" },
           { name: "Research Seminar & Journal Club", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "PubMed, Scopus" },
@@ -224,9 +265,13 @@ export const courses: Course[] = [
   {
     courseName: "B.Sc Nursing",
     languages: ["English", "Kannada"],
+    totalDuration: "4 years",
+    academicDuration: "4 years",
+    internship: "Integrated in final year",
     years: [
       {
         year: "1st Year",
+        academicPhase: "Basic Sciences (Anatomy, Physiology, Psychology)",
         subjects: [
           { name: "Anatomy & Physiology", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Ross & Wilson" },
           { name: "Biochemistry & Nutrition", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Pankaja Naik" },
@@ -236,6 +281,7 @@ export const courses: Course[] = [
       },
       {
         year: "2nd Year",
+        academicPhase: "Clinical Foundations (Medical-Surgical Nursing, Pharmacology)",
         subjects: [
           { name: "Medical-Surgical Nursing I", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Brunner & Suddarth" },
           { name: "Pharmacology", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Padmaja Udaykumar" },
@@ -244,6 +290,7 @@ export const courses: Course[] = [
       },
       {
         year: "3rd Year",
+        academicPhase: "Specialized Nursing (Child Health, Mental Health, Community Health)",
         subjects: [
           { name: "Child Health Nursing", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Parul Datta" },
           { name: "Mental Health Nursing", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Townsend" },
@@ -252,6 +299,7 @@ export const courses: Course[] = [
       },
       {
         year: "4th Year",
+        academicPhase: "Midwifery, Nursing Research, Internship",
         subjects: [
           { name: "Midwifery & Obstetrical Nursing", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "DC Dutta, Varghese" },
           { name: "Nursing Research & Statistics", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "INC Guidelines, Harris" }
