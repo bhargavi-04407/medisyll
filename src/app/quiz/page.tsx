@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from 'react';
@@ -9,7 +10,9 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import PageHeader from '@/components/page-header';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, XCircle, Loader, Volume2 } from 'lucide-react';
+import { textToSpeech } from '@/ai/flows/text-to-speech';
+import { toast } from '@/hooks/use-toast';
 
 export default function QuizPage() {
   const [screen, setScreen] = React.useState<'selection' | 'playing' | 'result'>('selection');
@@ -20,6 +23,9 @@ export default function QuizPage() {
   const [score, setScore] = React.useState(0);
   const [selectedAnswer, setSelectedAnswer] = React.useState<number | null>(null);
   const [isAnswered, setIsAnswered] = React.useState(false);
+
+  const [isSpeaking, setIsSpeaking] = React.useState(false);
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   const availableSubjects = React.useMemo(() => {
     if (!selectedCourse) return [];
@@ -64,6 +70,30 @@ export default function QuizPage() {
     setSelectedCourse(null);
     setSelectedSubject(null);
   }
+
+  const handleTextToSpeech = async (text: string) => {
+    if (!text || isSpeaking) return;
+    setIsSpeaking(true);
+    try {
+        const { audio } = await textToSpeech({ text });
+        if (audio && audioRef.current) {
+            audioRef.current.src = audio;
+            audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
+            audioRef.current.onended = () => setIsSpeaking(false);
+        } else {
+            setIsSpeaking(false);
+        }
+    } catch (error) {
+        console.error('Text-to-speech error:', error);
+        toast({
+            variant: "destructive",
+            title: "Audio Error",
+            description: "Could not generate audio for the question.",
+        });
+        setIsSpeaking(false);
+    }
+  };
+
 
   const currentQuestion = filteredQuizzes[currentQuestionIndex];
 
@@ -143,7 +173,18 @@ export default function QuizPage() {
       <main className="flex-1 p-6 flex items-center justify-center">
         <Card className="w-full max-w-2xl">
           <CardHeader>
-            <CardTitle className="text-lg">{currentQuestion.question}</CardTitle>
+            <div className="flex justify-between items-start gap-4">
+                <CardTitle className="text-lg">{currentQuestion.question}</CardTitle>
+                <Button 
+                    variant="outline" 
+                    size="icon" 
+                    onClick={() => handleTextToSpeech(currentQuestion.question)}
+                    disabled={isSpeaking}
+                >
+                    {isSpeaking ? <Loader className="animate-spin" /> : <Volume2 />}
+                    <span className="sr-only">Read question aloud</span>
+                </Button>
+            </div>
           </CardHeader>
           <CardContent>
             <RadioGroup value={selectedAnswer?.toString()} onValueChange={(val) => setSelectedAnswer(parseInt(val))} disabled={isAnswered}>
@@ -188,6 +229,7 @@ export default function QuizPage() {
           </CardFooter>
         </Card>
       </main>
+      <audio ref={audioRef} className="hidden" />
     </div>
   );
 }
