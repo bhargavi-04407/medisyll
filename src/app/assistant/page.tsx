@@ -84,6 +84,7 @@ export default function AssistantPage() {
     if (response?.answerAudio) {
       handlePlayAudio();
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [response]);
 
   const startRecognition = () => {
