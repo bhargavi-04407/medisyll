@@ -5,10 +5,12 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
 import { BookOpen, Puzzle, Bot, Trophy } from "lucide-react";
 import Link from "next/link";
 import { SidebarHeader, SidebarTrigger } from "./ui/sidebar";
+import { ThemeToggle } from "./theme-toggle";
 
 const links = [
   { href: "/", label: "Syllabus", icon: BookOpen },
@@ -42,6 +44,9 @@ export function MainNav() {
           </SidebarMenuItem>
         ))}
       </SidebarMenu>
+      <SidebarFooter>
+        <ThemeToggle />
+      </SidebarFooter>
     </>
   );
 }
