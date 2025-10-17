@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { medicalAvatarQA, MedicalAvatarQAOutput } from '@/ai/flows/medical-avatar-qa';
-import { Loader, Send, Sparkles, Mic, Waves } from 'lucide-react';
+import { Loader, Send, Sparkles, Mic, Waves, Volume2 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 
@@ -19,11 +19,12 @@ export default function AssistantPage() {
   const [isRecognizing, setIsRecognizing] = React.useState(false);
 
   const recognitionRef = React.useRef<any | null>(null);
-  const audioRef = React.useRef<HTMLAudioElement>(null);
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   const avatarImage = PlaceHolderImages.find(img => img.id === 'doctor-avatar-1');
 
   React.useEffect(() => {
+    audioRef.current = new Audio();
     // @ts-ignore
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
@@ -60,12 +61,19 @@ export default function AssistantPage() {
     }
   }, []);
 
-  React.useEffect(() => {
+  const handlePlayAudio = () => {
     if (response?.answerAudio && audioRef.current) {
-      audioRef.current.src = response.answerAudio;
-      audioRef.current.play().catch(e => console.error("Audio playback failed", e));
+        audioRef.current.src = response.answerAudio;
+        audioRef.current.play().catch(e => {
+            console.error("Audio playback failed", e);
+            toast({
+                variant: "destructive",
+                title: "Audio Playback Error",
+                description: "Could not play the audio.",
+            });
+        });
     }
-  }, [response]);
+  };
 
   const startRecognition = () => {
     if (recognitionRef.current) {
@@ -177,10 +185,9 @@ export default function AssistantPage() {
                                 </div>
                                 <p className="text-foreground/80 whitespace-pre-wrap">{response.answer}</p>
                                 {response.answerAudio && (
-                                    <audio ref={audioRef} className="w-full" controls>
-                                        <source src={response.answerAudio} type="audio/wav" />
-                                        Your browser does not support the audio element.
-                                    </audio>
+                                    <Button variant="outline" size="icon" onClick={handlePlayAudio} aria-label="Read aloud">
+                                        <Volume2 />
+                                    </Button>
                                 )}
                             </CardContent>
                         </Card>
