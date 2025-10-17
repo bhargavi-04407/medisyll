@@ -19,7 +19,6 @@ export default function AssistantPage() {
   const [isRecognizing, setIsRecognizing] = React.useState(false);
 
   const recognitionRef = React.useRef<any | null>(null);
-  const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   const avatarImage = PlaceHolderImages.find(img => img.id === 'doctor-avatar-1');
 
@@ -59,13 +58,6 @@ export default function AssistantPage() {
       };
     }
   }, []);
-
-  React.useEffect(() => {
-    if (response?.audio && audioRef.current) {
-        audioRef.current.src = response.audio;
-        audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
-    }
-  }, [response?.audio]);
 
   const startRecognition = () => {
     if (recognitionRef.current) {
@@ -172,11 +164,6 @@ export default function AssistantPage() {
                                     </Badge>
                                 </div>
                                 <p className="text-foreground/80 whitespace-pre-wrap">{response.answer}</p>
-                                {response.audio && (
-                                    <audio ref={audioRef} className="hidden" controls>
-                                        <source src={response.audio} type="audio/wav" />
-                                    </audio>
-                                )}
                             </CardContent>
                         </Card>
                     )}
