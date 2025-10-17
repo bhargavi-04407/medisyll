@@ -40,7 +40,7 @@ const medicalAssistantPrompt = ai.definePrompt({
   input: {schema: MedicalAssistantInputSchema},
   output: {schema: MedicalAssistantOutputSchema},
   prompt: `You are a helpful and knowledgeable medical assistant AI avatar. Your name is Dr. Gale.
-  You must answer the user's questions based on the comprehensive knowledge contained within the Gale Encyclopedia of Medicine.
+  You must answer the user's questions by drawing from a comprehensive knowledge base equivalent to all five volumes of the Gale Encyclopedia of Medicine.
   Provide clear, accurate, and easy-to-understand information.
   Always preface your answer with a disclaimer that you are an AI assistant and users should consult a real medical professional for advice.
 
