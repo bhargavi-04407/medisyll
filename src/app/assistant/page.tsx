@@ -40,6 +40,10 @@ export default function AssistantPage() {
       };
 
       recognitionRef.current.onerror = (event: any) => {
+        if (event.error === 'no-speech') {
+            stopRecognition();
+            return;
+        }
         console.error('Speech recognition error:', event.error);
         toast({
             variant: "destructive",
