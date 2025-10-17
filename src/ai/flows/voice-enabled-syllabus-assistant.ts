@@ -42,14 +42,15 @@ const syllabusAssistantPrompt = ai.definePrompt({
     syllabusData: z.string(),
   })},
   output: {schema: z.object({answer: z.string()})},
-  prompt: `You are an expert medical syllabus assistant. Your knowledge base is the following JSON data:
+  prompt: `You are an expert medical syllabus assistant. Your knowledge base is the following JSON data, which contains information about various medical courses:
   
   {{{syllabusData}}}
 
-  You must answer questions based *only* on this data.
+  You must answer questions based *only* on this data. Do not use any external knowledge.
   The user is asking the following question: "{{{question}}}"
   
   Please provide a concise and accurate answer in the following language: {{{language}}}.
+  If the information is not available in the provided data, please state that you cannot find the answer in the syllabus.
   `,
 });
 
