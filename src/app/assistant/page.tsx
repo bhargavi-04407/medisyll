@@ -119,7 +119,7 @@ export default function AssistantPage() {
       setResponse(result);
       if (result.answerAudio && audioRef.current) {
         audioRef.current.src = result.answerAudio;
-        audioRef.current.play().catch(e => console.error("Audio playback failed", e));
+        // Do not autoplay, wait for user to click
       }
     } catch (error) {
       console.error('Error with Medical Assistant:', error);
