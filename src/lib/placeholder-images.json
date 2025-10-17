@@ -9,8 +9,8 @@
     {
       "id": "doctor-avatar-1",
       "description": "A professional and friendly doctor avatar.",
-      "imageUrl": "https://images.unsplash.com/photo-1659141632957-a2cd74b8a446?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkb2N0b3IlMjBhdmF0YXJ8ZW58MHx8fHwxNzYwNzM3MjU5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "doctor avatar"
+      "imageUrl": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2N0b3J8ZW58MHx8fHwxNzYxMDM4Njg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor"
     }
   ]
 }
