@@ -16,13 +16,13 @@ import {googleAI} from '@genkit-ai/google-genai';
 
 const syllabusData = JSON.stringify(courses);
 
-export const SyllabusAssistantInputSchema = z.object({
+const SyllabusAssistantInputSchema = z.object({
   question: z.string().describe('The user\'s question about the syllabus.'),
   language: z.string().describe('The language for the answer (e.g., "English", "Hindi", "Kannada", "Marathi").'),
 });
 export type SyllabusAssistantInput = z.infer<typeof SyllabusAssistantInputSchema>;
 
-export const SyllabusAssistantOutputSchema = z.object({
+const SyllabusAssistantOutputSchema = z.object({
   answer: z.string().describe('The textual answer to the question.'),
   audio: z.string().describe("The base64 encoded WAV audio of the answer, as a data URI."),
 });
