@@ -6,7 +6,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
-import { BookOpen, Puzzle, Stethoscope, Trophy } from "lucide-react";
+import { BookOpen, Puzzle, Bot, Trophy } from "lucide-react";
 import Link from "next/link";
 import { SidebarHeader, SidebarTrigger } from "./ui/sidebar";
 
@@ -14,7 +14,7 @@ const links = [
   { href: "/", label: "Syllabus", icon: BookOpen },
   { href: "/quiz", label: "Quiz Arena", icon: Puzzle },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
-  { href: "/avatar", label: "Avatar", icon: Stethoscope },
+  { href: "/assistant", label: "Assistant", icon: Bot },
 ];
 
 export function MainNav() {
