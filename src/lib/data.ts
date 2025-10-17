@@ -110,32 +110,6 @@ export const courses: Course[] = [
     ]
   },
   {
-    courseName: "BAMS",
-    languages: ["English", "Hindi", "Kannada"],
-    totalDuration: "5.5 years",
-    academicDuration: "4.5 years",
-    internship: "1 year",
-    years: [
-      {
-        year: "1st Year",
-        academicPhase: "Basic Sciences & Philosophy",
-        subjects: [
-          { name: "Padartha Vigyan", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" },
-          { name: "Ayurved Itihas", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" },
-          { name: "Sharir Rachana", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" }
-        ]
-      },
-      {
-        year: "2nd Year",
-        academicPhase: "Core Ayurvedic Sciences",
-        subjects: [
-          { name: "Dravyaguna Vigyan", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" },
-          { name: "Rasashastra", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" }
-        ]
-      }
-    ]
-  },
-  {
     courseName: "BHMS",
     languages: ["English", "Marathi"],
     totalDuration: "5.5 years",
@@ -305,6 +279,32 @@ export const courses: Course[] = [
           { name: "Nursing Research & Statistics", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "INC Guidelines, Harris" }
         ]
       }
+    ]
+  },
+  {
+    courseName: "BAMS",
+    languages: ["English", "Hindi", "Kannada"],
+    totalDuration: "5.5 years",
+    academicDuration: "4.5 years",
+    internship: "1 year",
+    years: [
+        {
+            year: "1st Year",
+            academicPhase: "Basic Sciences & Philosophy",
+            subjects: [
+                { name: "Padartha Vigyan", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" },
+                { name: "Ayurved Itihas", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" },
+                { name: "Sharir Rachana", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" }
+            ]
+        },
+        {
+            year: "2nd Year",
+            academicPhase: "Core Ayurvedic Sciences",
+            subjects: [
+                { name: "Dravyaguna Vigyan", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" },
+                { name: "Rasashastra", pdfLink: "https://indis.academy/prepdesk/syllabus/bams-syllabus/", reference: "NCISM Guidelines" }
+            ]
+        }
     ]
   }
 ];
