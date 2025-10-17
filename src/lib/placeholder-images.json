@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "avatar-1",
+      "description": "A friendly medical avatar.",
+      "imageUrl": "https://images.unsplash.com/photo-1658116369704-da83f927f192?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtZWRpY2FsJTIwYXZhdGFyfGVufDB8fHx8MTc2MDczMDg3Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical avatar"
+    }
+  ]
 }
