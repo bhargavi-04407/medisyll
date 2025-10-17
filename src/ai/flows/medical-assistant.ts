@@ -22,7 +22,7 @@ const MedicalAssistantOutputSchema = z.object({
   answer: z
     .string()
     .describe(
-      'The comprehensive answer to the medical question, as if provided by a doctor referencing the Gale Encyclopedia.'
+      'The comprehensive answer to the medical question, as if provided by a doctor referencing all five volumes of the Gale Encyclopedia of Medicine.'
     ),
 });
 export type MedicalAssistantOutput = z.infer<

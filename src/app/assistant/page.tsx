@@ -7,27 +7,96 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { medicalAssistant, MedicalAssistantOutput } from '@/ai/flows/medical-assistant';
-import { Loader, Send, Sparkles } from 'lucide-react';
+import { voiceEnabledSyllabusAssistant, VoiceEnabledSyllabusAssistantOutput } from '@/ai/flows/voice-enabled-syllabus-assistant';
+import { Loader, Send, Sparkles, Mic, Waves } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
 export default function AssistantPage() {
   const [question, setQuestion] = React.useState('');
-  const [response, setResponse] = React.useState<MedicalAssistantOutput | null>(null);
+  const [response, setResponse] = React.useState<VoiceEnabledSyllabusAssistantOutput | null>(null);
   const [isLoading, setIsLoading] = React.useState(false);
+  const [isRecognizing, setIsRecognizing] = React.useState(false);
+
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
+  const recognitionRef = React.useRef<any | null>(null);
 
   const avatarImage = PlaceHolderImages.find(img => img.id === 'doctor-avatar-1');
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!question.trim()) return;
+  React.useEffect(() => {
+    // @ts-ignore
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      recognitionRef.current = new SpeechRecognition();
+      recognitionRef.current.continuous = false;
+      recognitionRef.current.lang = 'en-US';
+      recognitionRef.current.interimResults = false;
+
+      recognitionRef.current.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        setQuestion(transcript);
+        stopRecognition();
+        // Automatically submit after recognition
+        handleSubmit(null, transcript);
+      };
+
+      recognitionRef.current.onerror = (event: any) => {
+        console.error('Speech recognition error:', event.error);
+        toast({
+            variant: "destructive",
+            title: "Speech Recognition Error",
+            description: "Could not understand audio. Please try again.",
+        });
+        stopRecognition();
+      };
+
+      recognitionRef.current.onend = () => {
+        stopRecognition();
+      };
+    }
+  }, []);
+
+  const startRecognition = () => {
+    if (recognitionRef.current) {
+      setIsRecognizing(true);
+      recognitionRef.current.start();
+    } else {
+        toast({
+            variant: "destructive",
+            title: "Browser Not Supported",
+            description: "Speech recognition is not supported in your browser.",
+        });
+    }
+  };
+
+  const stopRecognition = () => {
+    if (recognitionRef.current && isRecognizing) {
+      recognitionRef.current.stop();
+      setIsRecognizing(false);
+    }
+  };
+
+  const handleSubmit = async (e?: React.FormEvent, voiceQuestion?: string) => {
+    e?.preventDefault();
+    const finalQuestion = voiceQuestion || question;
+    if (!finalQuestion.trim()) return;
 
     setIsLoading(true);
     setResponse(null);
+    if(audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.src = "";
+    }
+
 
     try {
-      const result = await medicalAssistant({ question });
+      const result = await voiceEnabledSyllabusAssistant({ question: finalQuestion });
       setResponse(result);
+      if (result.audio) {
+        if(audioRef.current) {
+            audioRef.current.src = result.audio;
+            audioRef.current.play();
+        }
+      }
     } catch (error) {
       console.error('Error with Medical Assistant:', error);
       toast({
@@ -37,11 +106,13 @@ export default function AssistantPage() {
       });
     } finally {
       setIsLoading(false);
+      setQuestion('');
     }
   };
 
   return (
     <div className="flex flex-col h-full">
+      <audio ref={audioRef} className="hidden" />
       <PageHeader
         title="Medical Assistant"
         description="Your AI-powered guide, Dr. Gale. Ask any medical question."
@@ -66,13 +137,17 @@ export default function AssistantPage() {
             <CardContent className="p-6">
                 <form onSubmit={handleSubmit} className="flex gap-2 mb-6">
                     <Input 
-                        placeholder="Ask a question..."
+                        placeholder={isRecognizing ? "Listening..." : "Ask a question..."}
                         value={question}
                         onChange={(e) => setQuestion(e.target.value)}
-                        disabled={isLoading}
+                        disabled={isLoading || isRecognizing}
                         className="flex-1"
                     />
-                    <Button type="submit" disabled={isLoading || !question.trim()}>
+                    <Button type="button" size="icon" variant={isRecognizing ? "destructive" : "secondary"} onClick={isRecognizing ? stopRecognition : startRecognition} disabled={isLoading}>
+                       {isRecognizing ? <Waves /> : <Mic />}
+                       <span className="sr-only">{isRecognizing ? 'Stop Listening' : 'Start Listening'}</span>
+                    </Button>
+                    <Button type="submit" disabled={isLoading || isRecognizing || !question.trim()}>
                         {isLoading ? <Loader className="animate-spin" /> : <Send />}
                         <span className="sr-only">Ask</span>
                     </Button>
