@@ -11,13 +11,15 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import PageHeader from '@/components/page-header';
 import { CheckCircle2, XCircle, Loader, Volume2 } from 'lucide-react';
-import { textToSpeech } from '@/ai/flows/text-to-speech';
+import { quizAudioFlow, QuizAudioOutput } from '@/ai/flows/quiz-audio-flow';
 import { toast } from '@/hooks/use-toast';
 
 type SpeakingItem = {
     type: 'question' | 'option' | 'explanation';
     index?: number;
 } | null;
+
+type AudioCache = Map<number, QuizAudioOutput>;
 
 export default function QuizPage() {
   const [screen, setScreen] = React.useState<'selection' | 'playing' | 'result'>('selection');
@@ -31,7 +33,7 @@ export default function QuizPage() {
 
   const [speakingItem, setSpeakingItem] = React.useState<SpeakingItem>(null);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
-  const [audioCache, setAudioCache] = React.useState<Map<string, string>>(new Map());
+  const [audioCache, setAudioCache] = React.useState<AudioCache>(new Map());
 
   const availableSubjects = React.useMemo(() => {
     if (!selectedCourse) return [];
@@ -39,6 +41,22 @@ export default function QuizPage() {
     const subjectsInQuizzes = [...new Set(quizzes.filter(q => q.course === selectedCourse).map(q => q.subject))];
     return subjectsInQuizzes.filter(subject => subjectsInCourse.includes(subject));
   }, [selectedCourse]);
+
+  const prefetchAudio = React.useCallback(async (quiz: Quiz, index: number) => {
+    if (!quiz || audioCache.has(index)) return;
+    
+    try {
+        const audioData = await quizAudioFlow({
+            question: quiz.question,
+            options: quiz.options,
+            explanation: quiz.explanation,
+        });
+        setAudioCache(prev => new Map(prev).set(index, audioData));
+    } catch (error) {
+        console.error(`Failed to prefetch audio for question ${index}`, error);
+        // Don't show a toast for prefetch errors, as it can be disruptive.
+    }
+}, [audioCache]);
 
   const handleStartQuiz = () => {
     if (selectedCourse && selectedSubject) {
@@ -48,8 +66,13 @@ export default function QuizPage() {
       setScore(0);
       setSelectedAnswer(null);
       setIsAnswered(false);
-      setAudioCache(new Map()); // Clear cache for new quiz
+      setAudioCache(new Map());
       setScreen('playing');
+
+      // Prefetch audio for the first question
+      if (newFilteredQuizzes.length > 0) {
+        prefetchAudio(newFilteredQuizzes[0], 0);
+      }
     }
   };
 
@@ -63,10 +86,15 @@ export default function QuizPage() {
   };
 
   const handleNextQuestion = () => {
-    if (currentQuestionIndex < filteredQuizzes.length - 1) {
-      setCurrentQuestionIndex(prev => prev + 1);
+    const nextIndex = currentQuestionIndex + 1;
+    if (nextIndex < filteredQuizzes.length) {
+      setCurrentQuestionIndex(nextIndex);
       setSelectedAnswer(null);
       setIsAnswered(false);
+      // Prefetch audio for the *next* question
+      if (nextIndex + 1 < filteredQuizzes.length) {
+        prefetchAudio(filteredQuizzes[nextIndex + 1], nextIndex + 1);
+      }
     } else {
       setScreen('result');
     }
@@ -78,39 +106,36 @@ export default function QuizPage() {
     setSelectedSubject(null);
   }
 
-  const handleTextToSpeech = async (text: string, item: SpeakingItem, cacheKey: string) => {
-    if (!text || speakingItem) return;
+  const handleTextToSpeech = (item: SpeakingItem) => {
+    if (speakingItem) return;
 
-    if (audioCache.has(cacheKey)) {
-        const audioSrc = audioCache.get(cacheKey);
-        if (audioSrc && audioRef.current) {
-            setSpeakingItem(item);
-            audioRef.current.src = audioSrc;
-            audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
-            audioRef.current.onended = () => setSpeakingItem(null);
-        }
+    const audioData = audioCache.get(currentQuestionIndex);
+    if (!audioData) {
+        // This might happen if prefetching is slow
+        toast({
+            variant: "destructive",
+            title: "Audio Not Ready",
+            description: "Audio is still being generated. Please wait a moment and try again.",
+        });
         return;
     }
 
-    setSpeakingItem(item);
-    try {
-        const { audio } = await textToSpeech({ text });
-        if (audio && audioRef.current) {
-            setAudioCache(prev => new Map(prev).set(cacheKey, audio));
-            audioRef.current.src = audio;
-            audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
-            audioRef.current.onended = () => setSpeakingItem(null);
-        } else {
-            setSpeakingItem(null);
-        }
-    } catch (error) {
-        console.error('Text-to-speech error:', error);
+    let audioSrc: string | undefined;
+    if (item?.type === 'question') audioSrc = audioData.question;
+    if (item?.type === 'explanation') audioSrc = audioData.explanation;
+    if (item?.type === 'option' && item.index !== undefined) audioSrc = audioData.options[item.index];
+
+    if (audioSrc && audioRef.current) {
+        setSpeakingItem(item);
+        audioRef.current.src = audioSrc;
+        audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
+        audioRef.current.onended = () => setSpeakingItem(null);
+    } else {
         toast({
             variant: "destructive",
             title: "Audio Error",
-            description: "Could not generate audio.",
+            description: "Could not find the requested audio.",
         });
-        setSpeakingItem(null);
     }
   };
   
@@ -195,6 +220,7 @@ export default function QuizPage() {
     <div className="flex flex-col h-full">
       <PageHeader title={selectedSubject || 'Quiz'} description={`Question ${currentQuestionIndex + 1} of ${filteredQuizzes.length}`} />
       <main className="flex-1 p-6 flex items-center justify-center">
+        {!currentQuestion ? <Loader className="animate-spin" /> :
         <Card className="w-full max-w-2xl">
           <CardHeader>
             <div className="flex justify-between items-start gap-4">
@@ -202,7 +228,7 @@ export default function QuizPage() {
                 <Button 
                     variant="outline" 
                     size="icon" 
-                    onClick={() => handleTextToSpeech(currentQuestion.question, { type: 'question' }, `${currentQuestionIndex}-question`)}
+                    onClick={() => handleTextToSpeech({ type: 'question' })}
                     disabled={!!speakingItem}
                 >
                     {isSpeaking({type: 'question'}) ? <Loader className="animate-spin" /> : <Volume2 />}
@@ -231,7 +257,7 @@ export default function QuizPage() {
                             variant="ghost"
                             size="icon"
                             className="ml-2"
-                            onClick={(e) => { e.preventDefault(); handleTextToSpeech(option, {type: 'option', index}, `${currentQuestionIndex}-option-${index}`)}}
+                            onClick={(e) => { e.preventDefault(); handleTextToSpeech({type: 'option', index})}}
                             disabled={!!speakingItem}
                         >
                            {isSpeaking({type: 'option', index}) ? <Loader className="animate-spin" /> : <Volume2 />}
@@ -248,7 +274,7 @@ export default function QuizPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            onClick={() => handleTextToSpeech(currentQuestion.explanation, { type: 'explanation' }, `${currentQuestionIndex}-explanation`)}
+                            onClick={() => handleTextToSpeech({ type: 'explanation' })}
                             disabled={!!speakingItem}
                         >
                             {isSpeaking({type: 'explanation'}) ? <Loader className="animate-spin" /> : <Volume2 />}
@@ -271,6 +297,7 @@ export default function QuizPage() {
             )}
           </CardFooter>
         </Card>
+        }
       </main>
       <audio ref={audioRef} className="hidden" />
     </div>
