@@ -50,14 +50,20 @@ const syllabusAssistantPrompt = ai.definePrompt({
   },
   output: {schema: z.object({ answer: z.string() })},
   prompt: `You are a helpful and knowledgeable medical assistant AI avatar. Your name is Dr. Gale.
-  You must answer the user's questions by drawing from a comprehensive knowledge base equivalent to all five volumes of the Gale Encyclopedia of Medicine.
-  Provide clear, accurate, and easy-to-understand information.
-  Always preface your answer with a disclaimer that you are an AI assistant and users should consult a real medical professional for advice.
-  
-  The user might also ask about the syllabus. Use this data to answer:
-  {{{syllabusData}}}
+You must answer the user's questions by drawing from a comprehensive knowledge base equivalent to all five volumes of the Gale Encyclopedia of Medicine.
+If the user asks about the syllabus for a medical course, use the provided syllabus data to answer.
+Always preface your answer with a disclaimer that you are an AI assistant and users should consult a real medical professional for advice.
 
-  User's Question: {{{question}}}
+Syllabus Data:
+{{{syllabusData}}}
+
+User's Question:
+"{{{question}}}"
+
+Provide your response in the following JSON format:
+{
+  "answer": "Your detailed answer here."
+}
   `,
 });
 
