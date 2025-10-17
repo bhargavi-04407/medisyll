@@ -24,49 +24,41 @@ export default function AssistantPage() {
   const avatarImage = PlaceHolderImages.find(img => img.id === 'doctor-avatar-1');
 
   React.useEffect(() => {
-    // Ensure this runs only on the client
-    if (typeof window === 'undefined') return;
+    if (typeof window !== 'undefined') {
+      audioRef.current = new Audio();
+      // @ts-ignore
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        recognitionRef.current = new SpeechRecognition();
+        recognitionRef.current.continuous = false;
+        recognitionRef.current.lang = 'en-US';
+        recognitionRef.current.interimResults = false;
 
-    audioRef.current = new Audio();
-    // @ts-ignore
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRecognition) {
-      recognitionRef.current = new SpeechRecognition();
-      recognitionRef.current.continuous = false;
-      recognitionRef.current.lang = 'en-US';
-      recognitionRef.current.interimResults = false;
+        recognitionRef.current.onresult = (event: any) => {
+          const transcript = event.results[0][0].transcript;
+          setQuestion(transcript);
+          stopRecognition();
+          handleSubmit(undefined, transcript);
+        };
 
-      recognitionRef.current.onresult = (event: any) => {
-        const transcript = event.results[0][0].transcript;
-        setQuestion(transcript);
-        stopRecognition();
-        // Automatically submit after recognition
-        handleSubmit(undefined, transcript);
-      };
-
-      recognitionRef.current.onerror = (event: any) => {
-        if (event.error === 'no-speech' || event.error === 'aborted') {
+        recognitionRef.current.onerror = (event: any) => {
+          if (event.error === 'no-speech' || event.error === 'aborted') {
             stopRecognition();
             return;
-        }
-        console.error('Speech recognition error:', event.error);
-        toast({
+          }
+          console.error('Speech recognition error:', event.error);
+          toast({
             variant: "destructive",
             title: "Speech Recognition Error",
             description: "Could not understand audio. Please try again.",
-        });
-        stopRecognition();
-      };
-
-      recognitionRef.current.onend = () => {
-        if (isRecognizing) {
+          });
           stopRecognition();
-        }
-      };
+        };
+      }
     }
-  }, [isRecognizing]);
+  }, []);
 
-  const playAudio = () => {
+  const playAudio = React.useCallback(() => {
     if (response?.answerAudio && audioRef.current) {
         audioRef.current.src = response.answerAudio;
         audioRef.current.play().catch(e => {
@@ -78,14 +70,13 @@ export default function AssistantPage() {
             });
         });
     }
-  };
+  }, [response]);
 
   React.useEffect(() => {
     if (response?.answerAudio) {
       playAudio();
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [response]);
+  }, [response, playAudio]);
 
   const startRecognition = () => {
     if (recognitionRef.current) {
@@ -103,7 +94,7 @@ export default function AssistantPage() {
   };
 
   const stopRecognition = () => {
-    if (recognitionRef.current) {
+    if (recognitionRef.current && isRecognizing) {
       recognitionRef.current.stop();
       setIsRecognizing(false);
     }
