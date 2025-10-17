@@ -3,7 +3,7 @@
 
 /**
  * @fileOverview Provides a text-to-speech flow for quiz questions.
- * - quizAudioFlow - A function that converts quiz text to speech.
+ * - quizAudioFlow - A function that converts an array of text to an array of audio data URLs.
  * - QuizAudioInput - The input type for the quizAudioFlow function.
  * - QuizAudioOutput - The return type for the quizAudioFlow function.
  */
@@ -14,16 +14,12 @@ import {z} from 'genkit';
 import wav from 'wav';
 
 const QuizAudioInputSchema = z.object({
-  question: z.string(),
-  options: z.array(z.string()),
-  explanation: z.string(),
+  texts: z.array(z.string()),
 });
 export type QuizAudioInput = z.infer<typeof QuizAudioInputSchema>;
 
 const QuizAudioOutputSchema = z.object({
-  question: z.string().optional(),
-  options: z.array(z.string().optional()),
-  explanation: z.string().optional(),
+  audios: z.array(z.string().optional()),
 });
 export type QuizAudioOutput = z.infer<typeof QuizAudioOutputSchema>;
 
@@ -64,10 +60,8 @@ const quizAudioFlowInternal = ai.defineFlow(
     inputSchema: QuizAudioInputSchema,
     outputSchema: QuizAudioOutputSchema,
   },
-  async ({question, options, explanation}) => {
-    const allText = [question, ...options, explanation];
-    
-    const results = await Promise.all(allText.map(async (text) => {
+  async ({texts}) => {
+    const results = await Promise.all(texts.map(async (text) => {
         if (!text) return undefined;
         try {
             const { media } = await ai.generate({
@@ -98,9 +92,7 @@ const quizAudioFlowInternal = ai.defineFlow(
     }));
 
     return {
-        question: results[0],
-        options: results.slice(1, options.length + 1),
-        explanation: results[results.length - 1]
+        audios: results
     };
   }
 );

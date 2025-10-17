@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import PageHeader from '@/components/page-header';
 import { CheckCircle2, XCircle, Loader, Volume2 } from 'lucide-react';
-import { quizAudioFlow, QuizAudioOutput } from '@/ai/flows/quiz-audio-flow';
+import { quizAudioFlow } from '@/ai/flows/quiz-audio-flow';
 import { toast } from '@/hooks/use-toast';
 
 type SpeakingItem = {
@@ -19,7 +19,11 @@ type SpeakingItem = {
     index?: number;
 } | null;
 
-type AudioCache = Map<number, QuizAudioOutput>;
+type AudioCache = Map<number, {
+    question?: string;
+    options: (string | undefined)[];
+    explanation?: string;
+}>;
 
 export default function QuizPage() {
   const [screen, setScreen] = React.useState<'selection' | 'playing' | 'result'>('selection');
@@ -46,12 +50,16 @@ export default function QuizPage() {
     if (!quiz || audioCache.has(index)) return;
     
     try {
-        const audioData = await quizAudioFlow({
-            question: quiz.question,
-            options: quiz.options,
-            explanation: quiz.explanation,
-        });
-        setAudioCache(prev => new Map(prev).set(index, audioData));
+        const textsToConvert = [quiz.question, ...quiz.options, quiz.explanation];
+        const { audios } = await quizAudioFlow({ texts: textsToConvert });
+        
+        if (audios.length === textsToConvert.length) {
+            setAudioCache(prev => new Map(prev).set(index, {
+                question: audios[0],
+                options: audios.slice(1, quiz.options.length + 1),
+                explanation: audios[audios.length - 1],
+            }));
+        }
     } catch (error) {
         console.error(`Failed to prefetch audio for question ${index}`, error);
         // Don't show a toast for prefetch errors, as it can be disruptive.
@@ -92,8 +100,8 @@ export default function QuizPage() {
       setSelectedAnswer(null);
       setIsAnswered(false);
       // Prefetch audio for the *next* question
-      if (nextIndex + 1 < filteredQuizzes.length) {
-        prefetchAudio(filteredQuizzes[nextIndex + 1], nextIndex + 1);
+      if (nextIndex < filteredQuizzes.length) {
+        prefetchAudio(filteredQuizzes[nextIndex], nextIndex);
       }
     } else {
       setScreen('result');
@@ -111,7 +119,6 @@ export default function QuizPage() {
 
     const audioData = audioCache.get(currentQuestionIndex);
     if (!audioData) {
-        // This might happen if prefetching is slow
         toast({
             variant: "destructive",
             title: "Audio Not Ready",
@@ -134,7 +141,7 @@ export default function QuizPage() {
         toast({
             variant: "destructive",
             title: "Audio Error",
-            description: "Could not find the requested audio.",
+            description: "Could not find or play the requested audio.",
         });
     }
   };
@@ -142,6 +149,15 @@ export default function QuizPage() {
   const isSpeaking = (item: SpeakingItem) => {
     if (!speakingItem || !item) return false;
     return speakingItem.type === item.type && speakingItem.index === item.index;
+  }
+  
+  const canSpeak = (item: SpeakingItem): boolean => {
+    const audioData = audioCache.get(currentQuestionIndex);
+    if (!audioData) return false;
+    if (item?.type === 'question') return !!audioData.question;
+    if (item?.type === 'explanation') return !!audioData.explanation;
+    if (item?.type === 'option' && item.index !== undefined) return !!audioData.options[item.index];
+    return false;
   }
 
   const currentQuestion = filteredQuizzes[currentQuestionIndex];
@@ -229,7 +245,7 @@ export default function QuizPage() {
                     variant="outline" 
                     size="icon" 
                     onClick={() => handleTextToSpeech({ type: 'question' })}
-                    disabled={!!speakingItem}
+                    disabled={!!speakingItem || !canSpeak({type: 'question'})}
                 >
                     {isSpeaking({type: 'question'}) ? <Loader className="animate-spin" /> : <Volume2 />}
                     <span className="sr-only">Read question aloud</span>
@@ -258,7 +274,7 @@ export default function QuizPage() {
                             size="icon"
                             className="ml-2"
                             onClick={(e) => { e.preventDefault(); handleTextToSpeech({type: 'option', index})}}
-                            disabled={!!speakingItem}
+                            disabled={!!speakingItem || !canSpeak({type: 'option', index})}
                         >
                            {isSpeaking({type: 'option', index}) ? <Loader className="animate-spin" /> : <Volume2 />}
                            <span className="sr-only">Read option aloud</span>
@@ -275,7 +291,7 @@ export default function QuizPage() {
                             variant="outline"
                             size="icon"
                             onClick={() => handleTextToSpeech({ type: 'explanation' })}
-                            disabled={!!speakingItem}
+                            disabled={!!speakingItem || !canSpeak({type: 'explanation'})}
                         >
                             {isSpeaking({type: 'explanation'}) ? <Loader className="animate-spin" /> : <Volume2 />}
                            <span className="sr-only">Read explanation aloud</span>
