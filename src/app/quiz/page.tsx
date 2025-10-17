@@ -31,6 +31,7 @@ export default function QuizPage() {
 
   const [speakingItem, setSpeakingItem] = React.useState<SpeakingItem>(null);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
+  const [audioCache, setAudioCache] = React.useState<Map<string, string>>(new Map());
 
   const availableSubjects = React.useMemo(() => {
     if (!selectedCourse) return [];
@@ -47,6 +48,7 @@ export default function QuizPage() {
       setScore(0);
       setSelectedAnswer(null);
       setIsAnswered(false);
+      setAudioCache(new Map()); // Clear cache for new quiz
       setScreen('playing');
     }
   };
@@ -76,12 +78,25 @@ export default function QuizPage() {
     setSelectedSubject(null);
   }
 
-  const handleTextToSpeech = async (text: string, item: SpeakingItem) => {
+  const handleTextToSpeech = async (text: string, item: SpeakingItem, cacheKey: string) => {
     if (!text || speakingItem) return;
+
+    if (audioCache.has(cacheKey)) {
+        const audioSrc = audioCache.get(cacheKey);
+        if (audioSrc && audioRef.current) {
+            setSpeakingItem(item);
+            audioRef.current.src = audioSrc;
+            audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
+            audioRef.current.onended = () => setSpeakingItem(null);
+        }
+        return;
+    }
+
     setSpeakingItem(item);
     try {
         const { audio } = await textToSpeech({ text });
         if (audio && audioRef.current) {
+            setAudioCache(prev => new Map(prev).set(cacheKey, audio));
             audioRef.current.src = audio;
             audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
             audioRef.current.onended = () => setSpeakingItem(null);
@@ -187,7 +202,7 @@ export default function QuizPage() {
                 <Button 
                     variant="outline" 
                     size="icon" 
-                    onClick={() => handleTextToSpeech(currentQuestion.question, { type: 'question' })}
+                    onClick={() => handleTextToSpeech(currentQuestion.question, { type: 'question' }, `${currentQuestionIndex}-question`)}
                     disabled={!!speakingItem}
                 >
                     {isSpeaking({type: 'question'}) ? <Loader className="animate-spin" /> : <Volume2 />}
@@ -216,7 +231,7 @@ export default function QuizPage() {
                             variant="ghost"
                             size="icon"
                             className="ml-2"
-                            onClick={(e) => { e.preventDefault(); handleTextToSpeech(option, {type: 'option', index})}}
+                            onClick={(e) => { e.preventDefault(); handleTextToSpeech(option, {type: 'option', index}, `${currentQuestionIndex}-option-${index}`)}}
                             disabled={!!speakingItem}
                         >
                            {isSpeaking({type: 'option', index}) ? <Loader className="animate-spin" /> : <Volume2 />}
@@ -233,7 +248,7 @@ export default function QuizPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            onClick={() => handleTextToSpeech(currentQuestion.explanation, { type: 'explanation' })}
+                            onClick={() => handleTextToSpeech(currentQuestion.explanation, { type: 'explanation' }, `${currentQuestionIndex}-explanation`)}
                             disabled={!!speakingItem}
                         >
                             {isSpeaking({type: 'explanation'}) ? <Loader className="animate-spin" /> : <Volume2 />}
