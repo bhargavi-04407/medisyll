@@ -10,7 +10,9 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import PageHeader from '@/components/page-header';
-import { CheckCircle2, XCircle, Loader } from 'lucide-react';
+import { CheckCircle2, XCircle, Loader, Volume2 } from 'lucide-react';
+import { quizAudioFlow } from '@/ai/flows/quiz-audio-flow';
+import { toast } from '@/hooks/use-toast';
 
 export default function QuizPage() {
   const [screen, setScreen] = React.useState<'selection' | 'playing' | 'result'>('selection');
@@ -21,6 +23,54 @@ export default function QuizPage() {
   const [score, setScore] = React.useState(0);
   const [selectedAnswer, setSelectedAnswer] = React.useState<number | null>(null);
   const [isAnswered, setIsAnswered] = React.useState(false);
+
+  const [audioCache, setAudioCache] = React.useState<Record<string, string[] | undefined>>({});
+  const [isGeneratingAudio, setIsGeneratingAudio] = React.useState(false);
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
+
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      audioRef.current = new Audio();
+    }
+  }, []);
+
+  const currentQuestion = filteredQuizzes[currentQuestionIndex];
+  const currentAudioSet = currentQuestion ? audioCache[currentQuestion.question] : undefined;
+
+  React.useEffect(() => {
+    if (screen === 'playing' && currentQuestion && !audioCache[currentQuestion.question]) {
+      generateAudiosForQuestion(currentQuestion);
+    }
+  }, [screen, currentQuestion, audioCache]);
+
+  const generateAudiosForQuestion = async (quiz: Quiz) => {
+    setIsGeneratingAudio(true);
+    try {
+      const texts = [quiz.question, ...quiz.options, quiz.explanation];
+      const result = await quizAudioFlow({ texts });
+      setAudioCache(prev => ({ ...prev, [quiz.question]: result.audios }));
+    } catch (error) {
+      console.error('Failed to generate audio for quiz', error);
+      toast({
+        variant: "destructive",
+        title: "Audio Generation Failed",
+        description: "Could not generate audio for the current question.",
+      });
+    } finally {
+      setIsGeneratingAudio(false);
+    }
+  };
+
+  const playAudio = (audioDataUri: string | undefined) => {
+    if (audioDataUri && audioRef.current) {
+      audioRef.current.src = audioDataUri;
+      audioRef.current.play().catch(e => {
+        console.error("Audio playback error", e);
+        toast({ variant: "destructive", title: "Audio playback failed" });
+      });
+    }
+  };
+  
 
   const availableSubjects = React.useMemo(() => {
     if (!selectedCourse) return [];
@@ -66,8 +116,6 @@ export default function QuizPage() {
     setSelectedCourse(null);
     setSelectedSubject(null);
   }
-
-  const currentQuestion = filteredQuizzes[currentQuestionIndex];
 
   if (screen === 'selection') {
     return (
@@ -146,7 +194,12 @@ export default function QuizPage() {
         {!currentQuestion ? <Loader className="animate-spin" /> :
         <Card className="w-full max-w-2xl">
           <CardHeader>
-            <CardTitle className="text-lg">{currentQuestion.question}</CardTitle>
+            <CardTitle className="text-lg flex items-center gap-2">
+              {currentQuestion.question}
+              <Button variant="ghost" size="icon" className="shrink-0" onClick={() => playAudio(currentAudioSet?.[0])} disabled={!currentAudioSet?.[0] || isGeneratingAudio}>
+                <Volume2 className="size-4" />
+              </Button>
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <RadioGroup value={selectedAnswer?.toString()} onValueChange={(val) => setSelectedAnswer(parseInt(val))} disabled={isAnswered}>
@@ -160,11 +213,14 @@ export default function QuizPage() {
                 }
                 
                 return (
-                    <Label key={index} htmlFor={`option-${index}`} className={`flex items-center p-4 rounded-md border-2 transition-colors`}>
+                    <Label key={index} htmlFor={`option-${index}`} className={`flex items-center p-4 rounded-md border-2 transition-colors ${stateClass}`}>
                         <RadioGroupItem value={index.toString()} id={`option-${index}`} className="mr-3" />
                         <span className="flex-1">{option}</span>
                         {isAnswered && isCorrect && <CheckCircle2 className="ml-auto text-green-600" />}
                         {isAnswered && isSelected && !isCorrect && <XCircle className="ml-auto text-red-600" />}
+                        <Button variant="ghost" size="icon" className="shrink-0 -mr-2 ml-2" onClick={(e) => {e.preventDefault(); playAudio(currentAudioSet?.[index+1])}} disabled={!currentAudioSet?.[index+1] || isGeneratingAudio}>
+                            <Volume2 className="size-4" />
+                        </Button>
                     </Label>
                 )
               })}
@@ -172,7 +228,12 @@ export default function QuizPage() {
             {isAnswered && (
                  <Card className="mt-4 bg-accent/20">
                     <CardHeader>
-                        <CardTitle className="text-base">Explanation</CardTitle>
+                        <CardTitle className="text-base flex items-center gap-2">
+                          Explanation
+                          <Button variant="ghost" size="icon" className="shrink-0" onClick={() => playAudio(currentAudioSet?.[currentAudioSet.length - 1])} disabled={!currentAudioSet?.[currentAudioSet.length - 1] || isGeneratingAudio}>
+                            <Volume2 className="size-4" />
+                          </Button>
+                        </CardTitle>
                     </CardHeader>
                     <CardContent>
                         <p>{currentQuestion.explanation}</p>
