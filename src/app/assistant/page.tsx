@@ -64,7 +64,7 @@ export default function AssistantPage() {
         }
       };
     }
-  }, []);
+  }, [isRecognizing]);
 
   const handlePlayAudio = () => {
     if (response?.answerAudio && audioRef.current) {
@@ -117,10 +117,6 @@ export default function AssistantPage() {
     try {
       const result = await medicalAvatarQA({ question: finalQuestion });
       setResponse(result);
-      if (result.answerAudio && audioRef.current) {
-        audioRef.current.src = result.answerAudio;
-        // Do not autoplay, wait for user to click
-      }
     } catch (error) {
       console.error('Error with Medical Assistant:', error);
       toast({
