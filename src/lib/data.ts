@@ -10,18 +10,18 @@ export const courses: Course[] = [
         subjects: [
           {
             name: "Anatomy",
-            pdfLink: "https://www.nmc.org.in/wp-content/uploads/2021/11/AETCOM_book.pdf",
-            reference: "Gray's Anatomy, AIIMS Curriculum"
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Gray’s Anatomy, BD Chaurasia"
           },
           {
             name: "Physiology",
-            pdfLink: "https://www.nmc.org.in/wp-content/uploads/2021/11/AETCOM_book.pdf",
-            reference: "Guyton & Hall, NMC Guidelines"
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Guyton & Hall, Ganong"
           },
           {
             name: "Biochemistry",
-            pdfLink: "https://www.nmc.org.in/wp-content/uploads/2021/11/AETCOM_book.pdf",
-            reference: "Harper's, NMC Guidelines"
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Harper’s Biochemistry, Vasudevan"
           }
         ]
       },
@@ -30,18 +30,68 @@ export const courses: Course[] = [
         subjects: [
           {
             name: "Pathology",
-            pdfLink: "https://www.nmc.org.in/wp-content/uploads/2021/11/AETCOM_book.pdf",
-            reference: "Robbins & Cotran"
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Robbins Basic Pathology"
           },
           {
             name: "Pharmacology",
-            pdfLink: "https://www.nmc.org.in/wp-content/uploads/2021/11/AETCOM_book.pdf",
-            reference: "KD Tripathi"
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "KD Tripathi, Rang & Dale"
           },
           {
             name: "Microbiology",
-            pdfLink: "https://www.nmc.org.in/wp-content/uploads/2021/11/AETCOM_book.pdf",
-            reference: "Ananthnarayan and Paniker"
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Ananthanarayan & Paniker"
+          },
+          {
+            name: "Forensic Medicine",
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Reddy’s Essentials"
+          }
+        ]
+      },
+      {
+        year: "3rd Year",
+        subjects: [
+          {
+            name: "Community Medicine",
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Park’s Textbook"
+          },
+          {
+            name: "ENT",
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Dhingra ENT"
+          },
+          {
+            name: "Ophthalmology",
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Khurana Ophthalmology"
+          }
+        ]
+      },
+      {
+        year: "4th Year",
+        subjects: [
+          {
+            name: "General Medicine",
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Harrison’s Internal Medicine"
+          },
+          {
+            name: "General Surgery",
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "SRB’s Manual, Bailey & Love"
+          },
+          {
+            name: "Pediatrics",
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "Ghai Pediatrics"
+          },
+          {
+            name: "Obstetrics & Gynaecology",
+            pdfLink: "https://www.nmc.org.in/information-desk/for-colleges/ug-curriculum",
+            reference: "DC Dutta’s Textbook"
           }
         ]
       }
@@ -75,21 +125,75 @@ export const courses: Course[] = [
       {
         year: "1st Year",
         subjects: [
-          { name: "Homoeopathic Pharmacy", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "NCH Syllabus" },
-          { name: "Anatomy", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "NCH Syllabus" }
+          { name: "Homoeopathic Pharmacy", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Mandal’s Pharmacy" },
+          { name: "Anatomy", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "BD Chaurasia" },
+          { name: "Physiology & Biochemistry", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Guyton & Hall, Harper’s" }
+        ]
+      },
+      {
+        year: "2nd Year",
+        subjects: [
+          { name: "Pathology & Microbiology", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Robbins, Ananthanarayan" },
+          { name: "Forensic Medicine & Toxicology", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Reddy’s Essentials" },
+          { name: "Organon of Medicine", pdfLink: "https://archive.org/details/OrganonOfMedicine/page/n1/mode/2up", reference: "Hahnemann’s Organon" }
+        ]
+      },
+      {
+        year: "3rd Year",
+        subjects: [
+          { name: "Surgery", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "SRB’s Manual" },
+          { name: "Gynaecology & Obstetrics", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "DC Dutta" },
+          { name: "Materia Medica", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Boericke’s Materia Medica" }
+        ]
+      },
+      {
+        year: "4th Year",
+        subjects: [
+          { name: "Practice of Medicine", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Harrison’s" },
+          { name: "Repertory", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Kent’s Repertory" },
+          { name: "Community Medicine", pdfLink: "https://collegedunia.com/courses/bachelor-of-homeopathic-medicine-and-surgery-bhms/syllabus", reference: "Park’s Textbook" }
         ]
       }
     ]
   },
-    {
+  {
     courseName: "B.Pharm",
     languages: ["English"],
     years: [
       {
-        year: "1st Semester",
+        year: "1st Year",
         subjects: [
-          { name: "Human Anatomy and Physiology I", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "PCI Guidelines" },
-          { name: "Pharmaceutical Analysis I", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "PCI Guidelines" }
+          { name: "Anatomy & Physiology", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Ross & Wilson" },
+          { name: "Pharmaceutical Analysis", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Ashutosh Kar" },
+          { name: "Pharmaceutics", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Remington" },
+          { name: "Inorganic Chemistry", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "P. Kaushal" }
+        ]
+      },
+      {
+        year: "2nd Year",
+        subjects: [
+          { name: "Physical Pharmaceutics", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Martin’s Physical Pharmacy" },
+          { name: "Microbiology", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Prescott’s" },
+          { name: "Pharmaceutical Engineering", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "CVS Subrahmanyam" },
+          { name: "Pathophysiology", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Harsh Mohan" }
+        ]
+      },
+      {
+        year: "3rd Year",
+        subjects: [
+          { name: "Medicinal Chemistry", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Foye’s" },
+          { name: "Industrial Pharmacy", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Lachman" },
+          { name: "Pharmacology", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "KD Tripathi" },
+          { name: "Herbal Drug Technology", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "A.K. Gupta" }
+        ]
+      },
+      {
+        year: "4th Year",
+        subjects: [
+          { name: "Instrumental Analysis", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Chatwal & Anand" },
+          { name: "Pharmacy Practice", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "WHO Guidelines" },
+          { name: "NDDS", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Yadav’s NDDS" },
+          { name: "Biostatistics & Research", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "Harris, INC Guidelines" }
         ]
       }
     ]
@@ -99,10 +203,20 @@ export const courses: Course[] = [
     languages: ["English"],
     years: [
       {
-        year: "1st Semester",
+        year: "1st Year",
         subjects: [
-          { name: "Modern Pharmaceutical Analytical Techniques", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "PCI Guidelines" },
-          { name: "Drug Delivery System", pdfLink: "https://www.pci.nic.in/pdf/Syllabus_B_Pharm.pdf", reference: "PCI Guidelines" }
+          { name: "Analytical Techniques", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "Chatwal & Anand" },
+          { name: "Drug Delivery System", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "Yadav’s NDDS" },
+          { name: "Modern Pharmaceutics", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "Banker & Rhodes" },
+          { name: "Regulatory Affairs", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "ICH Guidelines" }
+        ]
+      },
+      {
+        year: "2nd Year",
+        subjects: [
+          { name: "Biopharmaceutics & Pharmacokinetics", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "Brahmankar & Jaiswal" },
+          { name: "Research Seminar & Journal Club", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "PubMed, Scopus" },
+          { name: "Dissertation Work", pdfLink: "https://www.collegedekho.com/courses/m-pharm-master-of-pharmacy-syllabus-subjects", reference: "Institutional protocols" }
         ]
       }
     ]
@@ -114,12 +228,37 @@ export const courses: Course[] = [
       {
         year: "1st Year",
         subjects: [
-          { name: "Anatomy & Physiology", pdfLink: "https://www.indiannursingcouncil.org/uploads/pdf/B.Sc-nursing-syllabus.pdf", reference: "INC Syllabus" },
-          { name: "Nutrition & Biochemistry", pdfLink: "https://www.indiannursingcouncil.org/uploads/pdf/B.Sc-nursing-syllabus.pdf", reference: "INC Syllabus" }
+          { name: "Anatomy & Physiology", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Ross & Wilson" },
+          { name: "Biochemistry & Nutrition", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Pankaja Naik" },
+          { name: "Microbiology", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Ananthanarayan" },
+          { name: "Psychology", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "R. Sreevani" }
+        ]
+      },
+      {
+        year: "2nd Year",
+        subjects: [
+          { name: "Medical-Surgical Nursing I", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Brunner & Suddarth" },
+          { name: "Pharmacology", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Padmaja Udaykumar" },
+          { name: "Sociology", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "K.P. Neeraja" }
+        ]
+      },
+      {
+        year: "3rd Year",
+        subjects: [
+          { name: "Child Health Nursing", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Parul Datta" },
+          { name: "Mental Health Nursing", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Townsend" },
+          { name: "Community Health Nursing I", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "Neeraja" }
+        ]
+      },
+      {
+        year: "4th Year",
+        subjects: [
+          { name: "Midwifery & Obstetrical Nursing", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "DC Dutta, Varghese" },
+          { name: "Nursing Research & Statistics", pdfLink: "https://www.indiannursingcouncil.org/pdf/BSc-Nursing.pdf", reference: "INC Guidelines, Harris" }
         ]
       }
     ]
-  },
+  }
 ];
 
 export const quizzes: Quiz[] = [
