@@ -5,7 +5,7 @@ import { courses } from '@/lib/data';
 import type { Course, Subject } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { FileText, Info, Volume2 } from 'lucide-react';
+import { FileText, Info } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import PageHeader from '@/components/page-header';
@@ -28,10 +28,6 @@ function SubjectCard({ subject }: { subject: Subject }) {
                 <FileText />
                 View PDF
               </a>
-            </Button>
-            <Button variant="ghost" size="sm" disabled>
-              <Volume2 />
-              Summary
             </Button>
           </div>
           <TooltipProvider>
