@@ -38,24 +38,21 @@ export async function medicalAssistant(
   return medicalAssistantFlow(input);
 }
 
+const DISCLAIMER = "Disclaimer: I am an AI assistant and not a real medical professional. Please consult a qualified healthcare provider for any medical advice.\n\n";
+
 const medicalAssistantPrompt = ai.definePrompt({
   name: 'medicalAssistantPrompt',
   input: {
     schema: MedicalAssistantInputSchema,
   },
-  output: {schema: z.object({ answer: z.string() })},
   prompt: `You are a helpful and knowledgeable medical assistant AI avatar. Your name is Dr. Gale.
 You must answer the user's questions by drawing from a comprehensive knowledge base equivalent to all five volumes of the Gale Encyclopedia of Medicine.
 Provide clear, accurate, and easy-to-understand information.
-Always preface your answer with a disclaimer that you are an AI assistant and users should consult a real medical professional for advice.
 
 User's Question:
 "{{{question}}}"
 
-Provide your response in the following JSON format:
-{
-  "answer": "Your detailed answer here."
-}
+Answer:
   `,
 });
 
@@ -67,8 +64,14 @@ const medicalAssistantFlow = ai.defineFlow(
   },
   async (input) => {
     // Generate the text answer
-    const {output} = await medicalAssistantPrompt(input);
-    const answer = output!.answer;
+    const response = await ai.generate({
+        prompt: medicalAssistantPrompt.prompt,
+        input: input,
+        model: 'gemini-2.5-flash',
+    });
+    
+    const rawAnswer = response.text;
+    const finalAnswer = DISCLAIMER + rawAnswer;
 
     // Generate the audio answer
     const { media } = await ai.generate({
@@ -81,11 +84,11 @@ const medicalAssistantFlow = ai.defineFlow(
           },
         },
       },
-      prompt: answer,
+      prompt: finalAnswer,
     });
 
     if (!media) {
-      return { answer };
+      return { answer: finalAnswer };
     }
     
     const audioBuffer = Buffer.from(
@@ -96,7 +99,7 @@ const medicalAssistantFlow = ai.defineFlow(
     const audioB64 = await toWav(audioBuffer);
 
     return {
-      answer,
+      answer: finalAnswer,
       audio: 'data:audio/wav;base64,' + audioB64,
     };
   }
