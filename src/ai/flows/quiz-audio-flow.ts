@@ -12,12 +12,12 @@ import {googleAI} from '@genkit-ai/google-genai';
 import {z} from 'genkit';
 import wav from 'wav';
 
-export const QuizAudioInputSchema = z.object({
+const QuizAudioInputSchema = z.object({
   texts: z.array(z.string()).describe('The text content to be converted to speech.'),
 });
 export type QuizAudioInput = z.infer<typeof QuizAudioInputSchema>;
 
-export const QuizAudioOutputSchema = z.object({
+const QuizAudioOutputSchema = z.object({
   audios: z.array(z.string().optional()).describe('The audio versions of the text as data URIs.'),
 });
 export type QuizAudioOutput = z.infer<typeof QuizAudioOutputSchema>;
