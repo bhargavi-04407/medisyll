@@ -42,6 +42,7 @@ export default function AssistantPage() {
         const transcript = event.results[0][0].transcript;
         setQuestion(transcript);
         stopRecognition();
+        // Automatically submit the question after it's been transcribed.
         handleSubmit(undefined, transcript);
       };
 
@@ -127,6 +128,7 @@ export default function AssistantPage() {
       });
     } finally {
       setIsLoading(false);
+      // Don't clear question if it came from voice so user can see it
       if (!voiceQuestion) {
         setQuestion('');
       }
