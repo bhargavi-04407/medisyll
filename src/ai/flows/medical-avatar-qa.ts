@@ -44,7 +44,7 @@ const medicalAvatarQAPrompt = ai.definePrompt({
   Question: {{{question}}}
 
   Answer in a concise and informative way.
-  Include the accuracy of the answer based on syllabus match percentage.
+  Include the accuracy of the answer based on a syllabus match percentage.
   `,
 });
 
@@ -61,14 +61,10 @@ async function toWav(
         bitDepth: sampleWidth * 8,
       });
   
-      let bufs = [] as any[];
+      const bufs: Buffer[] = [];
       writer.on('error', reject);
-      writer.on('data', function (d) {
-        bufs.push(d);
-      });
-      writer.on('end', function () {
-        resolve(Buffer.concat(bufs).toString('base64'));
-      });
+      writer.on('data', (d) => bufs.push(d));
+      writer.on('end', () => resolve(Buffer.concat(bufs).toString('base64')));
   
       writer.write(pcmData);
       writer.end();
@@ -91,12 +87,12 @@ const medicalAvatarQAFlow = ai.defineFlow(
         const { media: audioMedia } = await ai.generate({
             model: googleAI.model('gemini-2.5-flash-preview-tts'),
             config: {
-            responseModalities: ['AUDIO'],
-            speechConfig: {
-                voiceConfig: {
-                prebuiltVoiceConfig: { voiceName: 'Algenib' },
-                },
-            },
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                  voiceConfig: {
+                    prebuiltVoiceConfig: { voiceName: 'Algenib' },
+                  },
+              },
             },
             prompt: textOutput.answer,
         });
